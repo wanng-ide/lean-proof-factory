@@ -20,7 +20,7 @@ AMBER = "#C56C20"
 PALE = "#F3F7F8"
 WHITE = "#FFFFFF"
 CS = [BLUE, TEAL, AMBER]
-W, H = 1560, 884
+W, H = 1560, 708
 SCALE = 2
 
 
@@ -105,18 +105,10 @@ def percent(x, total):
     return f"{value:.1f}%"
 
 
-def start(i, topic):
+def start():
     global im, d
     im = Image.new("RGB", (n(W), n(H)), WHITE)
     d = ImageDraw.Draw(im)
-    box(0, 0, 16, H, TEAL)
-    box(64, 81, 1446, 2, LIGHT)
-    text(66, 45, "LEAN PROOF CORPUS", 24, TEAL, True)
-    text(377, 45, "/    v0.1.0", 23, SUB, True)
-    text(1508, 45, f"0{i}   /   {topic}", 23, SUB, True, "right")
-    box(64, 807, 1446, 2, LIGHT)
-    text(66, 845, "PIN Team     /     Junjie Wang   ·   Yuhan Sun", 21, SUB, True)
-    text(1508, 845, "github.com/wanng-ide/lean-proof-factory", 21, SUB, False, "right")
 
 
 def finish(k):
@@ -139,79 +131,66 @@ def names():
 
 
 def overview():
-    start(1, lang("首版数据概览", "RELEASE OVERVIEW"))
-    text(63, 166, f"{T['rows'] / 1000:.0f}K", 91, NAVY, True)
-    text(
-        68,
-        244,
-        lang("训练示范  ·  75,116 行", "Training examples  /  75,116 rows"),
-        27,
-        SUB,
-        True,
-    )
+    start()
     for x, count, desc in [
-        (665, T["parents"], lang("父定理", "Parent theorems")),
-        (1110, T["complete"], lang("五类齐全的父定理", "Parents with all five tasks")),
+        (64, T["rows"], lang("训练示范", "Training examples")),
+        (565, T["parents"], lang("父定理", "Parent theorems")),
+        (1066, T["complete"], lang("五类齐全的父定理", "Parents with all five tasks")),
     ]:
-        box(x - 52, 131, 2, 119, LIGHT)
-        text(x, 172, f"{count:,}", 68, TEAL, True)
-        text(x, 244, desc, 27, SUB, True)
-    box(63, 301, 1446, 2, LIGHT)
-    text(69, 360, lang("五类任务", "Examples by task"), 33, NAVY, True)
-    text(830, 360, lang("行数  /  占比", "Rows  /  Share"), 23, SUB, False, "right")
+        if x > 64:
+            box(x - 60, 48, 2, 116, LIGHT)
+        text(x, 80, f"{count:,}", 76, NAVY, True)
+        text(x, 151, desc, 29, SUB, True)
+    box(64, 210, 1432, 2, LIGHT)
+    text(64, 273, lang("按任务统计", "Examples by task"), 35, NAVY, True)
+    text(694, 273, lang("示范数", "Examples"), 24, SUB, False, "right")
+    text(823, 273, lang("占比", "Share"), 24, SUB, False, "right")
     for j, task in enumerate(["whole", "repair", "plan", "resume", "discover"]):
         value = T["tasks"][task]
-        y = 439 + j * 72
-        text(69, y, names()[task], 29, NAVY, True)
-        box(215, y - 13, 360 * value / T["parents"], 26, TEAL)
-        text(700, y, f"{value:,}", 28, NAVY, True, "right")
-        text(830, y, percent(value, T["rows"]), 27, SUB, False, "right")
-    box(882, 350, 2, 394, LIGHT)
-    text(938, 360, lang("三个来源子集", "Source subsets"), 33, NAVY, True)
-    x = 1214
-    y = 516
-    r = 112
-    angle = -90
-    for name, c in zip(ROOTS, CS):
-        end = angle + 360 * ROOTS[name]["rows"] / T["rows"]
-        d.pieslice(
-            (n(x - r), n(y - r), n(x + r), n(y + r)),
-            start=angle,
-            end=end,
-            fill=c,
-            outline=WHITE,
-            width=n(3),
-        )
-        angle = end
-    circle(x, y, 75, WHITE)
-    text(x, y - 10, "3", 54, NAVY, True, "center")
-    text(x, y + 31, lang("子集", "subsets"), 21, SUB, False, "center")
-    for j, (name, c) in enumerate(zip(ROOTS, CS)):
-        value = ROOTS[name]["rows"]
-        y = 661 + 44 * j
-        circle(948, y, 9, c)
-        text(974, y, name, 25, NAVY, True)
-        text(1363, y, f"{value:,}", 26, NAVY, True, "right")
-        text(1506, y, percent(value, T["rows"]), 25, SUB, False, "right")
+        y = 355 + j * 73
+        text(64, y, names()[task], 29, NAVY, True)
+        box(222, y - 13, 340, 26, LIGHT)
+        box(222, y - 13, 340 * value / T["parents"], 26, TEAL)
+        text(694, y, f"{value:,}", 28, NAVY, True, "right")
+        text(823, y, percent(value, T["rows"]), 27, SUB, False, "right")
+    box(878, 257, 2, 396, LIGHT)
+    text(935, 273, lang("按子集统计", "Examples by subset"), 35, NAVY, True)
+    x = 935
+    for group, color in zip(ROOTS.values(), CS):
+        width = 561 * group["rows"] / T["rows"]
+        box(x, 331, width, 48, color)
+        x += width
+    for x, label in [
+        (1114, lang("父定理数", "Theorems")),
+        (1326, lang("示范数", "Examples")),
+        (1496, lang("占比", "Share")),
+    ]:
+        text(x, 433, label, 24, SUB, False, "right")
+    for j, (group, color) in enumerate(zip(ROOTS.values(), CS)):
+        y = 497 + 73 * j
+        circle(947, y, 10, color)
+        text(1114, y, f"{group['parents']:,}", 28, NAVY, True, "right")
+        text(1326, y, f"{group['rows']:,}", 28, NAVY, True, "right")
+        text(1496, y, percent(group["rows"], T["rows"]), 27, SUB, False, "right")
     finish("overview")
 
 
 def coverage():
-    start(2, lang("父题覆盖率", "PARENT COVERAGE"))
+    start()
     text(
         66,
-        151,
-        lang("每个子集能提供哪些任务？", "Which tasks are available for each theorem?"),
+        57,
+        lang("各子集的任务覆盖率", "Task coverage by subset"),
         48,
         NAVY,
         True,
     )
     text(
         67,
-        218,
+        124,
         lang(
-            "每格以该行的父定理总数为分母。同一父题可有多种任务。",
-            "Each percentage uses the parents in that row. A parent can have several tasks.",
+            "前三行各代表一个子集。每项占比以该行的父定理数为分母。",
+            "Each of the first three rows represents a subset. Percentages are based on the theorems in that row.",
         ),
         27,
         SUB,
@@ -219,25 +198,26 @@ def coverage():
     seq = ["whole", "repair", "plan", "resume", "discover", "complete"]
     ax = 417
     cw = 182
-    text(68, 299, lang("来源子集", "Source subset"), 24, SUB, True)
-    text(388, 299, lang("父题", "Parents"), 23, SUB, True, "right")
+    text(222, 205, lang("示范数", "Examples"), 24, SUB, True, "right")
+    text(388, 205, lang("父题", "Parents"), 23, SUB, True, "right")
     for j, k in enumerate(seq):
         text(
             ax + cw * j + 88,
-            299,
+            205,
             names().get(k, lang("五类齐全", "All five")),
             25,
             NAVY,
             True,
             "center",
         )
-    for i, (name, group) in enumerate([*ROOTS.items(), (lang("全部", "Overall"), T)]):
-        y = 363 + i * 77 + (16 if i == 3 else 0)
-        if i == 3:
+    for i, group in enumerate([*ROOTS.values(), T]):
+        y = 269 + i * 77 + (16 if group is T else 0)
+        if group is T:
             box(66, y - 46, 1437, 2, LIGHT)
         else:
-            circle(76, y, 8, CS[i])
-        text(99 if i < 3 else 68, y, name, 26, NAVY, True)
+            circle(93, y, 9, CS[i])
+        label = lang("合计", "Overall") if group is T else f"{group['rows']:,}"
+        text(222, y, label, 26, NAVY, True, "right")
         text(388, y, f"{group['parents']:,}", 25, NAVY, True, "right")
         for j, k in enumerate(seq):
             val = group["complete"] if j == 5 else group["tasks"][k]
@@ -256,7 +236,7 @@ def coverage():
             )
     text(
         66,
-        678,
+        584,
         lang("按每题可用任务数分组", "Parents by number of available tasks"),
         26,
         NAVY,
@@ -267,13 +247,13 @@ def coverage():
     for j, k in enumerate(["5", "4", "3", "2"]):
         count = T["coverage"][k]
         wd = count / T["parents"] * 1435
-        box(x, 712, wd, 20, colors[j])
+        box(x, 618, wd, 20, colors[j])
         x += wd
         xx = 76 + 369 * j
-        circle(xx, 766, 8, colors[j])
+        circle(xx, 672, 8, colors[j])
         text(
             xx + 20,
-            766,
+            672,
             lang(f"{k} 类   {count:,} 题", f"{k} tasks   {count:,}"),
             24,
             NAVY,
@@ -283,13 +263,13 @@ def coverage():
 
 
 def length():
-    start(3, lang("证明长度", "PROOF LENGTH"))
+    start()
     text(
         66,
-        148,
+        58,
         lang(
-            "长证明更常有可用的续写与桥接任务",
-            "Longer proofs more often yield continuation and bridge tasks",
+            "不同证明长度下的续写与桥接覆盖率",
+            "Continuation and bridge coverage by proof length",
         ),
         45,
         NAVY,
@@ -298,7 +278,7 @@ def length():
     )
     text(
         68,
-        212,
+        122,
         lang(
             "按整题答案的 UTF-8 字节数分组，保留缩进。各点表示组内父题覆盖率。",
             "Buckets use UTF-8 bytes in the whole answer, including indentation. Rates are per parent.",
@@ -310,12 +290,12 @@ def length():
         [(lang("续写", "Resume"), BLUE), (lang("桥接", "Discover"), TEAL)]
     ):
         x = 69 + 242 * j
-        line([(x, 275), (x + 54, 275)], c, 5)
-        circle(x + 27, 275, 9, c)
-        text(x + 69, 275, label, 26, NAVY, True)
+        line([(x, 185), (x + 54, 185)], c, 5)
+        circle(x + 27, 185, 9, c)
+        text(x + 69, 185, label, 26, NAVY, True)
     text(
         1505,
-        275,
+        185,
         lang(
             f"中位数 {T['median']} 字节     P90 {T['p90']} 字节",
             f"Median {T['median']} bytes    /    P90 {T['p90']} bytes",
@@ -326,13 +306,13 @@ def length():
         "right",
     )
     for val in range(0, 101, 25):
-        y = 655 - val * 3.15
+        y = 565 - val * 3.15
         box(144, y, 1356, 2, LIGHT)
         text(122, y, f"{val}%", 21, SUB, False, "right")
     for j, k in enumerate(["resume", "discover"]):
         col = (BLUE, TEAL)[j]
         pts = [
-            (217 + i * 199, 655 - 315 * v["tasks"][k] / v["parents"])
+            (217 + i * 199, 565 - 315 * v["tasks"][k] / v["parents"])
             for i, v in enumerate(S["by_length"])
         ]
         line(pts, col, 5)
@@ -349,20 +329,20 @@ def length():
                 True,
                 "center",
             )
-    text(66, 707, lang("字节", "Bytes"), 21, SUB, True)
-    text(66, 752, lang("父题", "Parents"), 21, SUB, True)
+    text(66, 617, lang("字节", "Bytes"), 21, SUB, True)
+    text(66, 662, lang("父题", "Parents"), 21, SUB, True)
     for i, v in enumerate(S["by_length"]):
         x = 217 + i * 199
         text(
             x,
-            707,
+            617,
             ["1–32", "33–64", "65–128", "129–256", "257–512", "513–1,024", ">1,024"][i],
             23,
             NAVY,
             True,
             "center",
         )
-        text(x, 752, f"{v['parents']:,}", 23, SUB, False, "center")
+        text(x, 662, f"{v['parents']:,}", 23, SUB, False, "center")
     finish("length")
 
 
