@@ -2,7 +2,7 @@
 
 ## Why keep a parent ID?
 
-A successful proof can teach different skills. The input distribution changes when we reveal a lemma signature or a verified prefix. The assembled program may stay exactly the same. Count training examples, theorem declarations and proof fingerprints separately. Never randomly split rows across training and evaluation.
+A successful proof can teach different skills. The input distribution changes when we reveal a lemma signature or a verified prefix. The assembled program may stay exactly the same. Count training samples, theorem declarations and proof fingerprints separately. Group samples from the same theorem and dependency family together when splitting data for training and evaluation.
 
 ## Source and evidence
 
@@ -16,7 +16,7 @@ A successful proof can teach different skills. The input distribution changes wh
 | Screen | `policy.py`, `terms.py`, `export.py` | Compare statement and expression fingerprints, check answer overlap and dependencies against configured inputs, deduplicate and log decisions. |
 | Reconcile | `review.py`, `dataset.py`, `curate.py` | Check jobs and source bytes, render original prompts, validate the assembled program, apply the separate source review list and write training and provenance files. |
 
-The checker rejects imports of the target's own module. Multiple branches may reuse an immutable prefix. Independent replay here means restoring the pre-declaration state for each candidate. It does not require a fresh operating system process per row. A digest or a successful JSON decode alone is insufficient evidence of mathematical correctness.
+The checker rejects imports of the target's own module. Multiple branches may reuse an immutable prefix. Independent replay here means restoring the pre-declaration state for each candidate. Multiple candidates may share an operating system process. A digest or a successful JSON decode alone is insufficient evidence of mathematical correctness.
 
 ## A worked example
 

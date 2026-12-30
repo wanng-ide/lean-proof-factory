@@ -43,7 +43,7 @@ def diagram(zh):
     text(
         64,
         54,
-        f("从 Lean 源码到训练示范", "From Lean source to training examples"),
+        f("从 Lean 源码到训练样本", "From Lean source to training samples"),
         49,
         NAVY,
         True,
@@ -69,10 +69,10 @@ def diagram(zh):
     col(
         1046,
         117,
-        f("03   筛选父定理", "03   Screen parent theorems"),
+        f("03   筛选原始定理", "03   Select source theorems"),
         f(
-            f"{DATA['candidate_parents']:,} 个候选父题",
-            f"{DATA['candidate_parents']:,} parents",
+            f"{DATA['candidate_parents']:,} 个候选定理",
+            f"{DATA['candidate_parents']:,} theorems",
         ),
         f("检查私有声明、留出集与依赖", "Filter private names and held-out facts"),
     )
@@ -85,7 +85,7 @@ def diagram(zh):
         364,
         f(
             "04   Python 按规则构造五类任务",
-            "04   Python constructs five tasks using rules",
+            "04   Python generates five types of tasks",
         ),
         31,
         WHITE,
@@ -164,9 +164,9 @@ def diagram(zh):
     col(
         64,
         795,
-        f("06   同题同类最多选一条", "06   Select one per parent and task"),
+        f("06   同题同类最多选一条", "06   Select one per theorem and task"),
         f"{T['selected']:,}",
-        f("保留通过检查的候选", "Keep qualifying examples"),
+        f("保留通过检查的候选", "Keep verified samples"),
     )
     col(
         555,
@@ -181,8 +181,8 @@ def diagram(zh):
         f("08   核对来源与分发范围", "08   Review source scope"),
         f"{T['in_release']:,}",
         f(
-            f"暂缓 {DATA['held_rows']:,} 条，按来源拆分",
-            f"Hold {DATA['held_rows']:,} rows and split by source",
+            f"暂缓收录 {DATA['held_rows']:,} 条样本",
+            f"Withhold {DATA['held_rows']:,} samples",
         ),
     )
     for x in (520, 1011):
@@ -193,8 +193,8 @@ def diagram(zh):
         94,
         1044,
         f(
-            f"{T['in_release']:,} 条训练示范",
-            f"{T['in_release']:,} training examples",
+            f"{T['in_release']:,} 条训练样本",
+            f"{T['in_release']:,} training samples",
         ),
         36,
         WHITE,
@@ -205,8 +205,8 @@ def diagram(zh):
         1466,
         1044,
         f(
-            f"{DATA['release_parents']:,} 个父题    /    3 个子集",
-            f"{DATA['release_parents']:,} parents    /    3 subsets",
+            f"{DATA['release_parents']:,} 个定理    /    3 个子集",
+            f"{DATA['release_parents']:,} theorems    /    3 subsets",
         ),
         27,
         WHITE,

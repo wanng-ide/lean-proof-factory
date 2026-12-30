@@ -133,17 +133,17 @@ def names():
 def overview():
     start()
     for x, count, desc in [
-        (64, T["rows"], lang("训练示范", "Training examples")),
-        (565, T["parents"], lang("父定理", "Parent theorems")),
-        (1066, T["complete"], lang("五类齐全的父定理", "Parents with all five tasks")),
+        (64, T["rows"], lang("训练样本", "Training samples")),
+        (565, T["parents"], lang("原始定理", "Source theorems")),
+        (1066, T["complete"], lang("五类任务齐全的定理", "Theorems with all five tasks")),
     ]:
         if x > 64:
             box(x - 60, 48, 2, 116, LIGHT)
         text(x, 80, f"{count:,}", 76, NAVY, True)
         text(x, 151, desc, 29, SUB, True)
     box(64, 210, 1432, 2, LIGHT)
-    text(64, 273, lang("按任务统计", "Examples by task"), 35, NAVY, True)
-    text(694, 273, lang("示范数", "Examples"), 24, SUB, False, "right")
+    text(64, 273, lang("按任务统计", "Samples by task"), 35, NAVY, True)
+    text(694, 273, lang("样本数", "Samples"), 24, SUB, False, "right")
     text(823, 273, lang("占比", "Share"), 24, SUB, False, "right")
     for j, task in enumerate(["whole", "repair", "plan", "resume", "discover"]):
         value = T["tasks"][task]
@@ -154,15 +154,15 @@ def overview():
         text(694, y, f"{value:,}", 28, NAVY, True, "right")
         text(823, y, percent(value, T["rows"]), 27, SUB, False, "right")
     box(878, 257, 2, 396, LIGHT)
-    text(935, 273, lang("按子集统计", "Examples by subset"), 35, NAVY, True)
+    text(935, 273, lang("按子集统计", "Samples by subset"), 35, NAVY, True)
     x = 935
     for group, color in zip(ROOTS.values(), CS):
         width = 561 * group["rows"] / T["rows"]
         box(x, 331, width, 48, color)
         x += width
     for x, label in [
-        (1114, lang("父定理数", "Theorems")),
-        (1326, lang("示范数", "Examples")),
+        (1114, lang("定理数", "Theorems")),
+        (1326, lang("样本数", "Samples")),
         (1496, lang("占比", "Share")),
     ]:
         text(x, 433, label, 24, SUB, False, "right")
@@ -189,8 +189,8 @@ def coverage():
         67,
         124,
         lang(
-            "前三行各代表一个子集。每项占比以该行的父定理数为分母。",
-            "Each of the first three rows represents a subset. Percentages are based on the theorems in that row.",
+            "覆盖率表示有该类样本的定理占子集内全部定理的比例。",
+            "Coverage is the percentage of theorems in each subset with a sample for the given task.",
         ),
         27,
         SUB,
@@ -198,8 +198,8 @@ def coverage():
     seq = ["whole", "repair", "plan", "resume", "discover", "complete"]
     ax = 417
     cw = 182
-    text(222, 205, lang("示范数", "Examples"), 24, SUB, True, "right")
-    text(388, 205, lang("父题", "Parents"), 23, SUB, True, "right")
+    text(222, 205, lang("样本数", "Samples"), 24, SUB, True, "right")
+    text(388, 205, lang("定理数", "Theorems"), 23, SUB, True, "right")
     for j, k in enumerate(seq):
         text(
             ax + cw * j + 88,
@@ -237,7 +237,7 @@ def coverage():
     text(
         66,
         584,
-        lang("按每题可用任务数分组", "Parents by number of available tasks"),
+        lang("按每个定理覆盖的任务类型数分组", "Theorems by number of task types"),
         26,
         NAVY,
         True,
@@ -280,8 +280,8 @@ def length():
         68,
         122,
         lang(
-            "按整题答案的 UTF-8 字节数分组，保留缩进。各点表示组内父题覆盖率。",
-            "Buckets use UTF-8 bytes in the whole answer, including indentation. Rates are per parent.",
+            "按完整证明的 UTF-8 字节数分组，计入缩进。各点表示组内有相应样本的定理占比。",
+            "Proof length includes indentation and is measured in UTF-8 bytes. Coverage is calculated within each group.",
         ),
         26,
         SUB,
@@ -329,8 +329,8 @@ def length():
                 True,
                 "center",
             )
-    text(66, 617, lang("字节", "Bytes"), 21, SUB, True)
-    text(66, 662, lang("父题", "Parents"), 21, SUB, True)
+    text(46, 617, lang("字节", "Bytes"), 21, SUB, True)
+    text(46, 662, lang("定理数", "Theorems"), 21, SUB, True)
     for i, v in enumerate(S["by_length"]):
         x = 217 + i * 199
         text(
