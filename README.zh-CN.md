@@ -2,11 +2,11 @@
 
 从 Lean 4 源码中提取真实证明状态，为每个定理构造最多五类训练任务，再用 Lean 逐条验证重建的完整证明。
 
-[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus) · [复现指南](docs/reproduce.md) · [验证原理](docs/method.md) · [许可证与上游条款](LICENSING.md)
+[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus) · [复现指南](docs/reproduce.md) · [验证原理](docs/method.md) · [许可证与上游条款](LICENSING.md)
 
 **Junjie Wang**（PIN Team） · **Yuhan Sun**（PIN Team）
 
-**v0.1.0 · [Lean-Proof-Corpus](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus)** · 75,116 条训练样本 · 18,279 个原始定理 · 3 个子集
+**v0.1.0 · [Lean-Proof-Corpus](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus)** · 75,116 条训练样本 · 18,279 个原始定理 · 3 个子集
 
 读取数据只需要 Python。重新生产首版样本需要 Python 3.9+、Lean 4.37.1 和指定版本的 Physlib。无需模型、GPU 或 API 密钥。
 
@@ -65,7 +65,7 @@ i j : Fin 3
 
 </details>
 
-[查看五条原始对话记录](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus/blob/main/examples/diagPhase_zero.json) · [上游署名与修改记录](NOTICE)
+[查看五条原始对话记录](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/examples/diagPhase_zero.json) · [上游署名与修改记录](NOTICE)
 
 ## 数据生产流程
 

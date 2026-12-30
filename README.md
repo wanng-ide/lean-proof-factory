@@ -2,11 +2,11 @@
 
 Lean Proof Factory turns Lean 4 proofs into training samples. It captures proof states, builds up to five tasks per theorem and checks each reconstructed proof in Lean.
 
-[中文](README.zh-CN.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus) · [Reproduction guide](docs/reproduce.md) · [Verification](docs/method.md) · [Licensing](LICENSING.md)
+[中文](README.zh-CN.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus) · [Reproduction guide](docs/reproduce.md) · [Verification](docs/method.md) · [Licensing](LICENSING.md)
 
 **Junjie Wang** (PIN Team) · **Yuhan Sun** (PIN Team)
 
-**v0.1.0 · [Lean-Proof-Corpus](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus)** · 75,116 training samples from 18,279 source theorems · 3 subsets
+**v0.1.0 · [Lean-Proof-Corpus](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus)** · 75,116 training samples from 18,279 source theorems · 3 subsets
 
 You only need Python to read the dataset. To generate new samples, use Python 3.9+, Lean 4.37.1 and the pinned Physlib checkout. The pipeline runs without a model, GPU or API key.
 
@@ -65,7 +65,7 @@ The generator inserts `have p2_bridge` and checks the complete program. The cont
 
 </details>
 
-[Inspect all five original chat records](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus/blob/main/examples/diagPhase_zero.json) · [Source attribution and modifications](NOTICE)
+[Inspect all five original chat records](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/examples/diagPhase_zero.json) · [Source attribution and modifications](NOTICE)
 
 ## How the corpus is built
 
