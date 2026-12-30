@@ -5,9 +5,14 @@ permissions:
 jobs:
   unit:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python: ['3.9', '3.12']
+        include:
+          # CPython 3.9 builds require Ubuntu 24.04 or earlier and Intel macOS.
+          - {os: ubuntu-24.04, python: '3.9'}
+          - {os: macos-15-intel, python: '3.9'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: macos-latest, python: '3.12'}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
