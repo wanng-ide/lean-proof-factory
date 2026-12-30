@@ -1,7 +1,13 @@
-# Licensing status
+# License and upstream terms
 
-This is a private review candidate. The proposed code license is Apache-2.0, subject to approval by the owner of the original contributions. This document does not grant a license. Before public distribution, confirm authorship and contributor permissions, include the approved license and applicable notices, and update both READMEs and the release notes.
+Lean Proof Factory’s original code, templates and documentation are licensed under the [Apache License, Version 2.0](LICENSE). This includes our original contributions to v0.1.0. The [companion dataset](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus) uses Apache-2.0 for its original compilation, instructions and annotations.
 
-The data are maintained separately. No license in the code repository automatically covers upstream proofs, signatures, source comments, derived messages or third-party tools. Inspect the companion dataset's attribution and modification notice and the pinned upstream [Physlib](https://github.com/leanprover-community/physlib/tree/272362610c71f9f131cfb2fa6ab7fc03364dd355) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) materials. See also the [Apache-2.0 redistribution provisions](https://www.apache.org/licenses/LICENSE-2.0#redistribution).
+## Using upstream material
 
-No upstream project checkout, compiler, compiled library, internal evaluation table or reference training corpus is bundled. Production instructions in `src/inputs/instructions.json` are project-authored. Synthetic tests exercise the interface.
+**Follow each source repository’s license and any file-specific terms.** Upstream authors retain their rights in the source code, proofs, comments, signatures and excerpts. Running the generator or replaying a proof with Lean does not change those terms.
+
+- For the worked example, consult [NOTICE](NOTICE) and the [pinned Physlib file](https://github.com/leanprover-community/physlib/blob/272362610c71f9f131cfb2fa6ab7fc03364dd355/Physlib/Particles/NeutrinoPhysics/Basic.lean).
+- For the corpus, use [the dataset notices](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus/blob/main/NOTICE.md) and the source paths in `provenance/<subset>/index.jsonl`. Use the pinned revision in `manifest.json` to check the relevant files.
+- For a new library, inspect the repository license, individual file headers and attribution notices before distributing the output. Keep the applicable license texts, credits and change notices. See [Apache-2.0, section 4](https://www.apache.org/licenses/LICENSE-2.0#redistribution).
+
+The compiler and upstream library checkouts are separate dependencies with their own licenses.

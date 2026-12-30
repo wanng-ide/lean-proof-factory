@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the Lean Proof Factory GitHub repository when using the code or data."
 type: software
+license: Apache-2.0
 title: "Lean Proof Factory"
 version: "v0.1.0"
 authors:

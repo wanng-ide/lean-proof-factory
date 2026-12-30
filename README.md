@@ -1,4 +1,4 @@
-# Lean Proof Factory
+# Lean Proof Factory · 75K Training Examples
 
 Build proof-training data from a Lean 4 library. The factory captures real proof states, creates five tasks per theorem when possible, and checks the reconstructed answers in Lean.
 
@@ -6,9 +6,11 @@ Build proof-training data from a Lean 4 library. The factory captures real proof
 
 **Junjie Wang** (PIN Team) · **Yuhan Sun** (PIN Team)
 
-**v0.1.0 · [Lean-Proof-Corpus-75K](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus)** · 75,116 examples from 18,279 theorems · 3 subsets
+**v0.1.0 · [Lean-Proof-Corpus](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus)** · 75,116 examples from 18,279 theorems · 3 subsets
 
 Use Python alone to read the corpus. Generating new examples takes Python 3.9+, Lean 4.37.1 and a pinned Physlib checkout. No model, GPU or API key is required.
+
+> The original code and documentation are licensed under **[Apache-2.0](LICENSE)**. **Follow the licenses of the source repositories and individual files** when using examples or generating and redistributing data. Retain applicable attribution and modification notices. See [upstream terms](LICENSING.md).
 
 ## One theorem, five tasks
 

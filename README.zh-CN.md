@@ -1,14 +1,16 @@
-# Lean Proof Factory
+# Lean Proof Factory · 75K 条训练示范
 
 从 Lean 4 仓库提取真实证明状态，把同一道定理构造成最多五种训练任务，再让 Lean 逐条检查拼回的证明。
 
-[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus) · [复现指南](docs/reproduce.md) · [验证原理](docs/method.md) · [许可状态](LICENSING.md)
+[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus) · [复现指南](docs/reproduce.md) · [验证原理](docs/method.md) · [许可证与上游条款](LICENSING.md)
 
 **Junjie Wang**（PIN Team） · **Yuhan Sun**（PIN Team）
 
-**v0.1.0 · [Lean-Proof-Corpus-75K](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus)** · 75,116 条示范 · 18,279 个父定理 · 3 个子集
+**v0.1.0 · [Lean-Proof-Corpus](https://huggingface.co/datasets/wanng/Lean-Proof-Corpus)** · 75,116 条示范 · 18,279 个父定理 · 3 个子集
 
 读取数据只需要 Python。重新生产首版样本需要 Python 3.9+、Lean 4.37.1 和指定版本的 Physlib。无需模型、GPU 或 API 密钥。
+
+> 本项目的原创代码和文档采用 **[Apache-2.0](LICENSE)**。使用示例或用本工具生成、分发数据时，**请同时遵守来源仓库及对应文件的许可证**，保留适用的署名与修改声明。详见[上游许可说明](LICENSING.md)。
 
 ## 一道定理，五类任务
 

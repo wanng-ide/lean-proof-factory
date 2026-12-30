@@ -12,7 +12,7 @@ Authors: Prabhoda Chandra Sarjapur
 https://github.com/leanprover-community/physlib/blob/272362610c71f9f131cfb2fa6ab7fc03364dd355/Physlib/Particles/NeutrinoPhysics/Basic.lean#L31-L34
 
 The text below reproduces the upstream Physlib license for the excerpts.
-The project's own licensing status is documented in LICENSING.md.
+See LICENSE for the project license and LICENSING.md for upstream terms.
 
                                  Apache License
                            Version 2.0, January 2004
