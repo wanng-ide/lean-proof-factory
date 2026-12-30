@@ -1,0 +1,62 @@
+{
+  "version": "v0.1.0",
+  "upstream_revision": "272362610c71f9f131cfb2fa6ab7fc03364dd355",
+  "modules": 1946,
+  "scanned": 24503,
+  "candidate_parents": 18894,
+  "tasks": {
+    "whole": {
+      "attempted": 18894,
+      "passed": 18894,
+      "selected": 18894,
+      "deduplicated": 18696,
+      "in_release": 18279
+    },
+    "plan": {
+      "attempted": 18785,
+      "passed": 18785,
+      "selected": 18785,
+      "deduplicated": 18606,
+      "in_release": 18156
+    },
+    "repair": {
+      "attempted": 33182,
+      "passed": 32655,
+      "selected": 18891,
+      "deduplicated": 18693,
+      "in_release": 18276
+    },
+    "resume": {
+      "attempted": 11780,
+      "passed": 11323,
+      "selected": 11323,
+      "deduplicated": 11253,
+      "in_release": 11063
+    },
+    "discover": {
+      "attempted": 40308,
+      "passed": 20766,
+      "selected": 9603,
+      "deduplicated": 9542,
+      "in_release": 9342
+    }
+  },
+  "totals": {
+    "attempted": 122949,
+    "passed": 102423,
+    "selected": 77496,
+    "deduplicated": 76790,
+    "in_release": 75116
+  },
+  "before_review_parents": 18696,
+  "release_parents": 18279,
+  "held_rows": 1674,
+  "teacher_enabled": false,
+  "answer_origin": {
+    "identical_to_source": 65774,
+    "rewritten_bridge": 9342,
+    "bridge_changed_program": 9342,
+    "bridge_changed_proof": 5939,
+    "bridge_changed_shape": 5909
+  }
+}

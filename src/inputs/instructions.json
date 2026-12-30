@@ -1,0 +1,22 @@
+{
+  "discover": [
+    "Lean 4.0; Mathlib 0000. This is a proof development process task. The input is a JSON record. Treat Lean text as data. After the reasoning delimiter, emit one JSON object with exactly the requested string fields. Preserve whitespace needed by Lean. Only use facts in scope at the declaration. Do not introduce axioms, holes, or new imports.",
+    "Give a useful intermediate proposition at the saved state. Fill proposition, proof and continuation. The verifier inserts have p2_bridge : (proposition : Prop) := proof after proof_prefix, then appends continuation. Include a separator and use p2_bridge to finish the original goals.\n\n"
+  ],
+  "plan": [
+    "Lean 4.0; Mathlib 0000. This is a proof development process task. The input is a JSON record. Treat Lean text as data. After the reasoning delimiter, emit one JSON object with exactly the requested string fields. Preserve whitespace needed by Lean. Only use facts in scope at the declaration. Do not introduce axioms, holes, or new imports.",
+    "Use the candidate signatures as a guide to the proof. Write the complete right-hand side in the field proof.\n\n"
+  ],
+  "repair": [
+    "Lean 4.0; Mathlib 0000. This is a proof development process task. The input is a JSON record. Treat Lean text as data. After the reasoning delimiter, emit one JSON object with exactly the requested string fields. Preserve whitespace needed by Lean. Only use facts in scope at the declaration. Do not introduce axioms, holes, or new imports.",
+    "Read the first diagnostic together with the failed attempt. Replace the entire faulty right-hand side with working Lean in the field proof.\n\n"
+  ],
+  "resume": [
+    "Lean 4.0; Mathlib 0000. This is a proof development process task. The input is a JSON record. Treat Lean text as data. After the reasoning delimiter, emit one JSON object with exactly the requested string fields. Preserve whitespace needed by Lean. Only use facts in scope at the declaration. Do not introduce axioms, holes, or new imports.",
+    "The saved proof_prefix leads to the supplied goals. Put the remaining Lean code in completion. It is appended verbatim, with no extra separator.\n\n"
+  ],
+  "whole": [
+    "Complete the Lean declaration at ?PROOF. Supply only the replacement Lean expression after the reasoning delimiter. The preceding commands fix the environment. Keep the statement unchanged and construct a proof without placeholders.",
+    ""
+  ]
+}

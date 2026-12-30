@@ -1,0 +1,254 @@
+{
+  "files": {
+    "data/Physlib/train.messages.jsonl": "7fe550e31d4ddac92d5de71c6e0997d4a23deb81873b962a9e7b68a9c69fb03e",
+    "data/PhyslibAlpha/train.messages.jsonl": "380ae31323e9f84bfcabf5f820b8a20939396e0832f63eac9a3adbfff1cab91f",
+    "data/QuantumInfo/train.messages.jsonl": "e26ca867a20b8e82e81facf2cbc05d75f77b24fb21c54434d60bb993c66ebd95",
+    "provenance/Physlib/index.jsonl": "b3b2fd8b68f8c74c27d21cedf852d0ca504c065938916d72bb3da00927dd0a4b",
+    "provenance/PhyslibAlpha/index.jsonl": "15354f3b50dacf17281c4c09d2a7b874e050a4a0c879a3d482de42f58be36040",
+    "provenance/QuantumInfo/index.jsonl": "059eb0980d41703018d05e9f6e7152bc364ea1c0fb856862a9bbadc7a801c0bf"
+  },
+  "total": {
+    "rows": 75116,
+    "parents": 18279,
+    "tasks": {
+      "whole": 18279,
+      "plan": 18156,
+      "resume": 11063,
+      "discover": 9342,
+      "repair": 18276
+    },
+    "coverage": {
+      "1": 0,
+      "2": 89,
+      "3": 5120,
+      "4": 5772,
+      "5": 7298
+    },
+    "complete": 7298,
+    "median": 135,
+    "p90": 652
+  },
+  "roots": {
+    "Physlib": {
+      "rows": 28353,
+      "parents": 7014,
+      "tasks": {
+        "whole": 7014,
+        "plan": 6963,
+        "resume": 4135,
+        "discover": 3229,
+        "repair": 7012
+      },
+      "coverage": {
+        "1": 0,
+        "2": 42,
+        "3": 2078,
+        "4": 2435,
+        "5": 2459
+      },
+      "complete": 2459,
+      "median": 110,
+      "p90": 553
+    },
+    "PhyslibAlpha": {
+      "rows": 41332,
+      "parents": 9895,
+      "tasks": {
+        "whole": 9895,
+        "plan": 9833,
+        "resume": 6165,
+        "discover": 5545,
+        "repair": 9894
+      },
+      "coverage": {
+        "1": 0,
+        "2": 37,
+        "3": 2533,
+        "4": 2966,
+        "5": 4359
+      },
+      "complete": 4359,
+      "median": 160,
+      "p90": 706
+    },
+    "QuantumInfo": {
+      "rows": 5431,
+      "parents": 1370,
+      "tasks": {
+        "whole": 1370,
+        "plan": 1360,
+        "resume": 763,
+        "discover": 568,
+        "repair": 1370
+      },
+      "coverage": {
+        "1": 0,
+        "2": 10,
+        "3": 509,
+        "4": 371,
+        "5": 480
+      },
+      "complete": 480,
+      "median": 84,
+      "p90": 794
+    }
+  },
+  "byte_upper_bounds": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    null
+  ],
+  "by_length": [
+    {
+      "rows": 6169,
+      "parents": 1962,
+      "tasks": {
+        "whole": 1962,
+        "plan": 1916,
+        "resume": 178,
+        "discover": 152,
+        "repair": 1961
+      },
+      "coverage": {
+        "1": 0,
+        "2": 44,
+        "3": 1669,
+        "4": 171,
+        "5": 78
+      },
+      "complete": 78,
+      "median": 21,
+      "p90": 31
+    },
+    {
+      "rows": 10141,
+      "parents": 2920,
+      "tasks": {
+        "whole": 2920,
+        "plan": 2875,
+        "resume": 613,
+        "discover": 813,
+        "repair": 2920
+      },
+      "coverage": {
+        "1": 0,
+        "2": 38,
+        "3": 1712,
+        "4": 921,
+        "5": 249
+      },
+      "complete": 249,
+      "median": 49,
+      "p90": 61
+    },
+    {
+      "rows": 15816,
+      "parents": 3958,
+      "tasks": {
+        "whole": 3958,
+        "plan": 3953,
+        "resume": 1952,
+        "discover": 1997,
+        "repair": 3956
+      },
+      "coverage": {
+        "1": 0,
+        "2": 5,
+        "3": 1105,
+        "4": 1749,
+        "5": 1099
+      },
+      "complete": 1099,
+      "median": 89,
+      "p90": 119
+    },
+    {
+      "rows": 16952,
+      "parents": 3872,
+      "tasks": {
+        "whole": 3872,
+        "plan": 3864,
+        "resume": 3071,
+        "discover": 2273,
+        "repair": 3872
+      },
+      "coverage": {
+        "1": 0,
+        "2": 2,
+        "3": 447,
+        "4": 1508,
+        "5": 1915
+      },
+      "complete": 1915,
+      "median": 179,
+      "p90": 237
+    },
+    {
+      "rows": 13439,
+      "parents": 2924,
+      "tasks": {
+        "whole": 2924,
+        "plan": 2915,
+        "resume": 2692,
+        "discover": 1984,
+        "repair": 2924
+      },
+      "coverage": {
+        "1": 0,
+        "2": 0,
+        "3": 128,
+        "4": 925,
+        "5": 1871
+      },
+      "complete": 1871,
+      "median": 352,
+      "p90": 473
+    },
+    {
+      "rows": 8404,
+      "parents": 1779,
+      "tasks": {
+        "whole": 1779,
+        "plan": 1773,
+        "resume": 1700,
+        "discover": 1373,
+        "repair": 1779
+      },
+      "coverage": {
+        "1": 0,
+        "2": 0,
+        "3": 56,
+        "4": 379,
+        "5": 1344
+      },
+      "complete": 1344,
+      "median": 673,
+      "p90": 916
+    },
+    {
+      "rows": 4195,
+      "parents": 864,
+      "tasks": {
+        "whole": 864,
+        "plan": 860,
+        "resume": 857,
+        "discover": 750,
+        "repair": 864
+      },
+      "coverage": {
+        "1": 0,
+        "2": 0,
+        "3": 3,
+        "4": 119,
+        "5": 742
+      },
+      "complete": 742,
+      "median": 1482,
+      "p90": 2728
+    }
+  ]
+}

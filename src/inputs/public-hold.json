@@ -1,0 +1,210 @@
+{
+  "Physlib/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Basic.lean": {
+    "reason": "external-reference",
+    "sha256": "6182c3e0a188fb9812495c4001c5811e90fe4bc9a840ff6357076ee80aaf3b4c"
+  },
+  "Physlib/Units/Basic.lean": {
+    "reason": "external-reference",
+    "sha256": "b79e7183b56d399734cff723c2516a6d3a144af97d0e34627d46bf8addc3327a"
+  },
+  "Physlib/Units/PositiveRealUnit.lean": {
+    "reason": "attribution",
+    "sha256": "70c7dd5196c87dd98c76172ed9e2689e9dac6b0744ed49503e5005ad52ec9445"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/ClosedForm/MasslessSpace.lean": {
+    "reason": "attribution",
+    "sha256": "daf488072e32699947c45ff3c84361622c8f2eb3acaad25913bb9caa2a7546e0"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Bochner/DiscreteGroup.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "68056a2466bec8d8197f646bf126fbba1b249f0b7672451823e7748d30c83cbd"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Bochner/LocallyCompactGroup.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "725052e982bb05c933e88bf97024b9fecc37489e1a8bb75535be4237779dc61a"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/CStarAlgebra/CharacterSpaceMeasure.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "ac68e536fe1e65a54806917d577c64234a39eb178a52684261e177bc4bd1e72d"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/DualEval.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "9acefa094a3cf480f5d53b70af5fb2fb4108c1b003d508a793eb26b497e1be3e"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/Measure.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "a9f1d275e36a5ca01acc84709aca13b187c1fbc2be5944c4c4cc2afb02ab3125"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/StronglyContinuous.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "97c6967049bf3cee7c95936559d2a5945287561392f6dbaa9ccea930273539bc"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/Uniqueness.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "dcc394b46b8d4629b250563ccb5ba01c7cd3c6c5c9dcc917f94ddc03fb5132cf"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/InnerProductSpace/BasisSpan.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "82c093c24c1d4c35bf78b2766aa69c0ffcf1fbeb823ca4359f123ce43a5ed5b7"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/InnerProductSpace/CourantFischer.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "04d01f30d9aa4d7f86da5110d679802dcc718a72ade1518e34f26f3ecf354345"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/InnerProductSpace/LinearCombination.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "a406483f511a2c984daffa534553453359c52cc8a973e90c353dc4996e576c0c"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Matrix/PosSemidef.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "cea0cc43ee06fba3a26fdfe49706c60e93db6d4b4d38d13967b6bc8bf4434c34"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Normed/Operator/Dense.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "305652da1351ceb1a90661ae4c3f3d49b522efd542b2c4ac0f1b5239924d7fe6"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/AddGroup.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "5753ba5c4ced911a75b57bac14bbe4ce5dd25b85699b192e6190165b5eb63f40"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/AdditiveCharacter.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "ea3007b27d0393325dbd21bed0d9219d1dc76bbc16c672d8ea72544d786b93f1"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Basic.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "87a5c429edcb52cf598170d345c5d073b19ce8883aa02c51c62ca614c2c471d2"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Continuity.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "a8a668509d50bf190471953f96ea547642868a6b736b53cb19dc70e32f1d1025"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Function/Closure.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "06ba9409b5944e9f7911371c5ee7e68f36f53b50f14e1153fdc2a291e533cdf5"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Function/GNS.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "54f5b786da9b40521cccb43d8b10ec74341ceeff5ce9c7d0b15420c75043bc99"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Function/Kernel.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "97a9682aa51b7441b81aa9523a25a0908b51bfced5e71fc3c2cfa4d034761a61"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Kernel/Kolmogorov.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "a8aebc7386fc805dcafbdc9bd55ea5ed36e723fcf36eb602d7ae75924c32e84d"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Limits.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "2c54f9695ea37d602a45757f63d04a77f6fb591517b5ab27093b4ab968b6cc31"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/Normalize.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "3b976c981bed6fac9db03e777119baf46921bbe3418dfce5882f5ff7cef44443"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/PositiveDefinite/PontryaginMeasure.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "175156a68e5507a897607d148db72903056247666ec349b9d3705efb85d00d79"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Geometry/Manifold/ContMDiff/Groupoid.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "9230f554c3d158f5bcbcd6c4ed607c90c14fe0511b191572f111183a84479ddb"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Geometry/Manifold/FiberBundle/Basic.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "84ea0c546611031fdaa96d999f0a2f28e96d9e3eeffcf0606d85205395631034"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Geometry/Manifold/FiberBundle/Principal.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "3f88358eb53c0059fc79ae4fb4cb4866a3e954b1d2fd324ef4a48535a588ed32"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/LinearAlgebra/Dimension/Submodule.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "01649a18a80e2103f93c12623762c2d437f2f9b84b9a84133575e389f98eea97"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/LinearAlgebra/Matrix/PosSemidef.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "41ae6986e632da84bb4ad697a447215601f7461d7fb0cdf45caa64db1dddb810"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "ad5da172308b61b1f052a953482957f6104aad72006e89338de4daf883f271a0"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/MeasureTheory/Measure/FiniteMeasureExt.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "789b98c96aba7b0c053c461510665ade41ff97977c9cec16315397c3e2a76502"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Order/Filter/SmallSets.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "a89a6d62a641d68f33f0ab70dadefbee1046a5d70447790bf731ff60f2d241ed"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Integrated/Algebra.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "908fb17fbfe6e5073f005b6ad2f6ba2b467c1e6c825a5dea749583d3b91fc581"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Integrated/Basic.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "b811604683b081135ec4abe16bc0e36b60fec49fb18bb24fe63af301e83e19a2"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Pontryagin/Basic.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "764803a35fd8df995193d5a796cb0d912642650a23f17dcc2bcc4ee5f01c53b9"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Pontryagin/Continuity.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "09651867df93424794895b3445d9647b0060979c0304ca1e5d663f65823a58d2"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Subrepresentation.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "c4ff3a3e764091c990c5161648e460382bf58519c5bf06b7a36cf0b74d2b805f"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "8be6795767cba9f28b57c00c5d699cfd0b445dd62716da3e8b958ef452e65512"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Topology/Algebra/ContinuousMonoidHom/Polish.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "b5e8597216646f881243d128b9dfd3deadffb409f36b768cb9b3b2078e566910"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Topology/Algebra/PontryaginDual.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "c392540ac4de213cad69eb83a0a93e13b8b27fe7f5a03bb98ca8409b11ff99b5"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Topology/FiberBundle/Principal/Basic.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "279d1903e5a26da582cb0fd5ca400705b9b1795f7cbf127975aa0ecffbd28899"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Topology/FiberBundle/Pullback.lean": {
+    "reason": "upstream-port-tree",
+    "sha256": "5dec2f4a5a3b373bba4618ff2ba989205a2c04f47532fcda200cc63b9c58df07"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Defs.lean": {
+    "reason": "attribution",
+    "sha256": "919c7c07f4dfe3918ebcffeab68e8ccb259729fae024413d9736b4362921b8bb"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Smul.lean": {
+    "reason": "attribution",
+    "sha256": "0e15928ef08af277654c323651143273a968bc35ceec22af2d56eac48bd3be00"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/WeakCompact.lean": {
+    "reason": "attribution",
+    "sha256": "ab4f0108c26ac2e309db0d737b187f5b51148fe8b9d3efbae92dabdde4322f92"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Weyl.lean": {
+    "reason": "attribution",
+    "sha256": "44e8d1b5019323d0f8873ffea1ce0777d3cf78d20c76ae30069939581c998ebe"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Examples/SpinFactor.lean": {
+    "reason": "attribution",
+    "sha256": "49e38ee45214508e3dc531dbb5359ecb5f438901ebc834d025e4b40abcacd137"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/StructureAlgebra.lean": {
+    "reason": "attribution",
+    "sha256": "0445748ba381225ad9870bed6063f7996639a8ed8fcf0c6ef984022eef485268"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/LiebConcavity.lean": {
+    "reason": "file-license",
+    "sha256": "c531680c86f066cb7056cb0e34efe70ddb8246a79cf32a2761c3ed41ea425c0f"
+  }
+}
