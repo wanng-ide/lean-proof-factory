@@ -130,9 +130,11 @@ python3 -B src/compare.py "$SNAPSHOT" "$FACTORY_HOME" "$MODULE"
 
 原始生产时对候选答案重新执行 Lean，检查声明边界、目标类型、证明项、公理及本地隔离规则。续写要求真实状态匹配，桥接要求中间命题通过检查且被使用，错误修复要求两次复现相同首错。打包时逐条核对重组源码与已通过重验的程序一致。离线校验本身不运行 Lean。
 
-提示引理使用了参考解信息，修复题使用合成错误。桥接被使用不能证明它是必要步骤。数据构造未证明模型训练收益。首版只开放准备好的 Physlib 工程，其他仓库尚在适配。数据格式参考 [Riemann-8K-SFT 公开样本](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT/tree/847019cf6c9fa077fb42225fb71547b48bc4b92c)，使用自写指令，不带教师思维链。
+提示引理使用了参考解信息，修复题使用合成错误。桥接被使用不能证明它是必要步骤。数据构造未证明模型训练收益。首版只开放准备好的 Physlib 工程，其他仓库尚在适配。项目使用原创指令，样本不含教师模型的推理过程。
 
 ## 引用
+
+### Lean Proof Factory
 
 使用本项目的代码或数据时，请引用 GitHub 仓库 [wanng-ide/lean-proof-factory](https://github.com/wanng-ide/lean-proof-factory)。
 
@@ -146,5 +148,21 @@ Junjie Wang and Yuhan Sun. *Lean Proof Factory*, v0.1.0. PIN Team. GitHub.
   version      = {v0.1.0},
   publisher    = {GitHub},
   url          = {https://github.com/wanng-ide/lean-proof-factory}
+}
+```
+
+### Riemann-8K
+
+本项目的五类任务设计和对话格式参考了 [Riemann-8K-SFT](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT/tree/847019cf6c9fa077fb42225fb71547b48bc4b92c)。Wei 等人（2026）在[论文](https://arxiv.org/abs/2612.32252)中介绍了如何从黎曼猜想的 Lean 形式化证明中提取中间定理，并用 Lean 验证生成的训练样本。
+
+如果 Riemann-8K 数据集或其构造方法对你的研究有帮助，也请引用这篇论文。
+
+```bibtex
+@article{wei2026riemann8k,
+  title   = {{Riemann-8K}: Mining a {Riemann Hypothesis} Formalization for High-Quality Verified Training Data},
+  author  = {Wei, Lai and Zou, Xiangyu and Kong, Linghe and Huang, Weiran},
+  journal = {arXiv preprint arXiv:2612.32252},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.32252}
 }
 ```

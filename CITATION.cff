@@ -13,3 +13,19 @@ authors:
     affiliation: "PIN Team"
 repository-code: "https://github.com/wanng-ide/lean-proof-factory"
 url: "https://github.com/wanng-ide/lean-proof-factory"
+references:
+  - type: article
+    title: "Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data"
+    authors:
+      - given-names: "Lai"
+        family-names: "Wei"
+      - given-names: "Xiangyu"
+        family-names: "Zou"
+      - given-names: "Linghe"
+        family-names: "Kong"
+      - given-names: "Weiran"
+        family-names: "Huang"
+    journal: "arXiv preprint arXiv:2612.32252"
+    year: 2026
+    doi: "10.48550/arXiv.2612.32252"
+    url: "https://arxiv.org/abs/2612.32252"

@@ -140,9 +140,13 @@ PYTHONPATH=src FACTORY_HOME="$(mktemp -d)" python3 -B -m unittest discover -s te
 python3 -B tests/boundary.py
 ```
 
-[Contribution guide](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release notes](CHANGELOG.md). Inspired by the public format of [Riemann-8K-SFT](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT/tree/847019cf6c9fa077fb42225fb71547b48bc4b92c). This project uses original instructions and an independently developed generation pipeline.
+[Contribution guide](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release notes](CHANGELOG.md)
+
+This project uses original instructions and an independently developed generation pipeline.
 
 ## Citation
+
+### Lean Proof Factory
 
 For both the code and data, please cite the GitHub repository [wanng-ide/lean-proof-factory](https://github.com/wanng-ide/lean-proof-factory).
 
@@ -156,5 +160,21 @@ Junjie Wang and Yuhan Sun. *Lean Proof Factory*, v0.1.0. PIN Team. GitHub.
   version      = {v0.1.0},
   publisher    = {GitHub},
   url          = {https://github.com/wanng-ide/lean-proof-factory}
+}
+```
+
+### Riemann-8K
+
+Our five task types and message format draw on [Riemann-8K-SFT](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT/tree/847019cf6c9fa077fb42225fb71547b48bc4b92c). In [their paper](https://arxiv.org/abs/2612.32252), Wei et al. (2026) describe how they extracted intermediate theorems from a Lean formalization of the Riemann hypothesis and verified the resulting training samples in Lean.
+
+If you find the Riemann-8K dataset or its construction method helpful in your research, please also cite the paper.
+
+```bibtex
+@article{wei2026riemann8k,
+  title   = {{Riemann-8K}: Mining a {Riemann Hypothesis} Formalization for High-Quality Verified Training Data},
+  author  = {Wei, Lai and Zou, Xiangyu and Kong, Linghe and Huang, Weiran},
+  journal = {arXiv preprint arXiv:2612.32252},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.32252}
 }
 ```
