@@ -81,30 +81,8 @@ def draw(zh):
                        '每道定理都有整题证明。不同任务可以复用同一份证明。'), 24, color=muted)
     save('coverage')
 
-    canvas(tr('From a Lean proof to a training sample', '从 Lean 证明到训练样本'), 786)
-    stages = [('Pin sources', '固定源码版本', 'Lock commits and imports', '固定提交与依赖版本', 'Read the declaration', '读取定理与证明边界'),
-              ('Build tasks', '构造任务', 'Capture goals and hints', '采集目标与候选引理', 'Build up to five prompts', '构造至多五种任务'),
-              ('Check in Lean', '交给 Lean 验证', 'Reconstruct the proof', '重建整题证明', 'Check type and axioms', '检查命题类型与公理'),
-              ('Package samples', '筛选与打包', 'Filter and deduplicate', '过滤风险与重复样本', 'Link evidence and credits', '关联验证记录与署名')]
-    for i, (a, b, c, e, f, g) in enumerate(stages):
-        x = 49 + 403 * i
-        d.rounded_rectangle((x, 146, x + 367, 430), 22, fill=white)
-        label(x + 25, 196, f'0{i+1}', 27, True, aqua)
-        label(x + 25, 261, tr(a, b), 33, True, width=318)
-        label(x + 25, 336, tr(c, e), 25, color=muted, width=318)
-        label(x + 25, 380, tr(f, g), 25, color=muted, width=318)
-        if i < 3:
-            d.polygon([(x+379, 275), (x+395, 289), (x+379, 303)], fill=aqua)
-    d.rounded_rectangle((49, 476, 1625, 729), 22, fill=navy)
-    label(81, 532, tr('Sample counts at integration', '合并阶段的样本留存'), 31, True, white)
-    for j, (t, n) in enumerate([(tr('Input', '合并前'), flow['raw']),
-                                (tr('After screening', '质量筛选后'), flow['raw'] - sum(flow['primary_exclusions'].values())),
-                                (tr('With whole proof', '有配套整题证明'), m['samples'] + 30),
-                                (tr('After deduplication', '跨机器去重后'), m['samples'])]):
-        x = 81 + 390 * j
-        label(x, 610, f'{n:,}', 45, True, '#68E3BC' if j == 3 else white)
-        label(x, 677, t, 25, color='#C7DCE7')
-    save('pipeline')
+    from plot_pipeline import render
+    render(fig, m, flow, font, zh)
 
     canvas(tr('How large is a training sample?', '单条训练样本有多大？'), 684)
     label(56, 135, tr('Uncompressed JSONL size in KiB, including the ID, messages and line ending.',

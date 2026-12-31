@@ -1,5 +1,12 @@
 {
   "excluded": 11878,
+  "merge_by_task": {
+    "discover": 91220,
+    "plan": 180929,
+    "repair": 182610,
+    "resume": 90837,
+    "whole": 182642
+  },
   "primary_exclusions": {
     "contact_review": 3,
     "copyable_completion": 4257,

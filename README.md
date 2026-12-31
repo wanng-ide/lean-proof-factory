@@ -1,20 +1,32 @@
 # Lean Proof Factory · 716K Training Samples
 
-[中文](README.zh-CN.md) · [Hugging Face](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus) · [Examples](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/examples/README.md) · [Statistics](docs/figures/stats.json) · [Licenses and credits](LICENSING.md)
+[简体中文](README.zh-CN.md) · [Hugging Face](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/tree/v0.2.0) · [Examples](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/examples/README.md) · [Verification](docs/corpus.md) · [Reproduction](docs/reproduce.md)
 
 **v0.2.0** · Junjie Wang, Baorong Shi, and Yuhan Sun · PIN Team
 
-Turn Lean 4 declarations into supervised proof tasks and verify an exported corpus offline.
+Lean Proof Factory turns Lean 4 proofs into five kinds of training tasks. Python constructs the prompts and answers. Lean checks the reconstructed proofs in their original context. The [v0.2.0 corpus](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/tree/v0.2.0) contains **716,360 samples** from **180,348 theorems** across **13 subsets**.
 
-**716,360 training samples** cover **180,348 source theorems** in **13 subsets**. Every theorem includes a whole proof. **63,101** have all five tasks. We built the tasks with Python and Lean, without a teacher model or an external generation API.
+| Goal | Where to start | Requirements |
+|---|---|---|
+| Read a training example | [Stream a subset](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/tree/v0.2.0) or [inspect five conversations](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/examples/zero_mem_projectiveCone.jsonl) | Browser or Python with `datasets` |
+| Verify all 13 subsets | [Check a downloaded snapshot](docs/corpus.md) | Python 3.9+ with its standard library |
+| Generate new tasks | [Run the pinned Physlib profile](docs/reproduce.md) | Python, Lean 4.37.1 and compiled dependencies |
 
-![Sample counts and theorem coverage](docs/figures/coverage.png)
+The public generator supports the pinned Physlib checkout. The scheduler used to produce the other subsets is not included in this release.
 
-Use [the corpus](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus) to train, or use [the offline verifier](src/verify_corpus.py) to check all 13 subsets with Python 3.9+. The public Lean generator currently runs the pinned Physlib profile. The full multi-repository production scheduler is outside this release.
+## 1. From source proof to verified sample
 
-## One theorem, five tasks
+We generated the tasks with Python rules and Lean 4, without a teacher model or a generation API. This describes how we built the dataset. Upstream authors may have used different tools.
 
-Why does every projective cone contain zero? The [original definition](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/ComplexGroups/HolomorphicAlgebraicity/ProjectiveCone.lean) only tests a vector when it is nonzero. At zero, the hypothesis `h : 0 ≠ 0` already gives a contradiction. Here is the theorem with its surrounding module omitted.
+![Five task branches, Lean replay and selection from 728,238 verified inputs to 716,360 released samples](docs/figures/pipeline.png)
+
+**What Lean checks.** We reconstruct the entire declaration in the environment immediately before the theorem. Lean checks the type and closes the goals. We inspect the axioms, match the state at a continuation point, reproduce the first error for a repair, and check that a bridge lemma appears in the rest of the proof.
+
+**What the counts mean.** The five branches show verified samples **entering the merge**. Of 728,238 inputs, we excluded 11,350 for copyable answers or provenance concerns, 498 that lost their associated full proof, and 30 in conflicts across machines. That left **716,360 samples (98.37%)**. This percentage measures retention during the merge. See the [screening counts](docs/figures/production.json) and [final task totals](docs/figures/stats.json).
+
+## 2. One theorem, five tasks
+
+Why does a projective cone contain the zero vector? The [definition](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/ComplexGroups/HolomorphicAlgebraicity/ProjectiveCone.lean) only imposes a condition on nonzero vectors. At zero, `intro h` gives `h : 0 ≠ 0`. Applying `h` to `rfl` proves `False`, which closes the goal. Here is the proof from the original module.
 
 ```lean
 theorem zero_mem_projectiveCone (Z : Set (Projectivization ℂ (ι → ℂ))) :
@@ -23,15 +35,15 @@ theorem zero_mem_projectiveCone (Z : Set (Projectivization ℂ (ι → ℂ))) :
   exact False.elim (h rfl)
 ```
 
-| Task | What the model sees | Expected answer |
-|---|---|---|
-| `whole` | A declaration ending in `?PROOF` | The complete Lean proof above |
-| `plan` | The declaration and the signature of `rfl` | The full proof in `proof` |
-| `resume` | The prefix through `intro h` and the resulting goal | `exact False.elim (h rfl)` in `completion` |
-| `repair` | A failing `assumption` and Lean’s diagnostic | A corrected full proof |
-| `discover` | The state after `intro h` | A statement, its proof and a continuation that uses it |
+| Task | Input for this theorem | What the model returns | Released samples |
+|---|---|---|---:|
+| `whole` | The declaration ending in `?PROOF` | The full Lean proof starting with `by` | 180,348 |
+| `plan` | The declaration and the signature of `rfl` | The full proof in `proof` | 178,682 |
+| `resume` | The proof through `intro h` and the current goal | `exact False.elim (h rfl)` in `completion` | 86,427 |
+| `repair` | The failed `assumption` step and Lean’s first diagnostic | The full corrected proof in `proof` | 180,316 |
+| `discover` | The state after `intro h` | A lemma, its proof and a continuation using it | 90,587 |
 
-The actual `discover` answer makes the contradiction explicit.
+For `discover`, the answer separates the contradiction from the final step. The assembler names the intermediate result `p2_bridge`.
 
 ```json
 {
@@ -41,31 +53,33 @@ The actual `discover` answer makes the contradiction explicit.
 }
 ```
 
-[All five conversations](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/examples/zero_mem_projectiveCone.jsonl) reconstruct **two distinct Lean programs**. Four tasks share the original proof. The fifth binds `False` to `p2_bridge`. Across the corpus, 716,360 samples reconstruct 270,935 byte-distinct programs. Program counts do not measure mathematical independence.
+The verifier reconstructs this Lean proof from the prefix and the three answer fields.
 
-## Verify a downloaded v0.2.0 snapshot
+```lean
+by
+  intro h
+  have p2_bridge : (False : Prop) := (h rfl)
+  exact False.elim p2_bridge
+```
 
-Run from the repository root. The verifier uses only the Python standard library.
+[These five conversations](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/examples/zero_mem_projectiveCone.jsonl) yield **two Lean programs**. The first four reconstruct the original proof. The fifth adds a `have` step. Across the corpus we count **270,935 distinct programs** by their exact bytes. Different programs can still express the same mathematical argument.
+
+## 3. Verify the complete snapshot
+
+Run these commands from the repository root. The first command uses the Hugging Face CLI. If you already have the complete snapshot, point `SNAPSHOT` to the directory containing `manifest.json` and skip the download.
 
 ```bash
-export SNAPSHOT="/path/to/Lean-Proof-Corpus"
+export SNAPSHOT="$PWD/data/Lean-Proof-Corpus-v0.2.0"
+hf download pin-team/Lean-Proof-Corpus --repo-type dataset \
+  --revision v0.2.0 --local-dir "$SNAPSHOT"
 python3 -B src/verify_corpus.py "$SNAPSHOT"
 ```
 
-This checks all 290 pairs of compressed training and provenance files, recomputes message, prompt and program hashes, checks task coverage and follows all 626,406 hint references. See the [verification guide](docs/corpus.md) for checksums and the distinction between offline checks and Lean replay.
+The [verifier](src/verify_corpus.py) checks 290 pairs of training and provenance files, reconstructs each proof and checks the hashes against the production records. Its final summary should report `716360` samples, `180348` theorems and `626406` lemma references. This offline check does not invoke Lean. The [verification guide](docs/corpus.md) also shows how to check file integrity and trace a hint back to its source.
 
-## How verification works
+## 4. Generate tasks for one module
 
-![Generation and filtering](docs/figures/pipeline.png)
-
-1. **Generate.** Python fixes the source revision and imports. Lean supplies declaration boundaries, proof states and visible signatures. Some hints reflect constants used by the reference proof, so `plan` measures assisted proving.
-2. **Replay.** During production, Lean checked reconstructed proofs and allowed axioms. Continuations used captured goals. Repairs required a reproducible error. Discovery answers had to use the intermediate lemma. Use of a lemma alone does not demonstrate a reduction in proof difficulty.
-3. **Integrate.** Of 728,238 inputs, screening removed 11,350 for copyability or source-related signals. We withheld 498 samples with no surviving whole proof and 30 more from eight cross-machine collisions. The final snapshot retains 98.37%.
-4. **Audit.** We matched programs against production receipts, checked frozen evaluation exclusions and recompiled 108 repaired Mathlib modules. We did not recompile every historical proof during packaging. Exact and normalized checks can miss semantic overlap.
-
-## Generate a module locally
-
-Follow the [Physlib setup](docs/reproduce.md) to set `PHYS_REPO` and `LEAN_HOME` first. Lean projects can execute build code. Use trusted sources and an isolated working directory.
+Follow the [environment setup](docs/reproduce.md) to set `PHYS_REPO` and `LEAN_HOME` and build the pinned dependencies. Review the upstream code before running it in an isolated working directory.
 
 ```bash
 export MODULE=Physlib.Particles.NeutrinoPhysics.Basic
@@ -75,11 +89,26 @@ bash run.sh run
 bash run.sh verify
 ```
 
-For the full supported profile, choose a new output directory, unset `MODULE` and use `bash run.sh start` in a tmux-enabled environment. Monitor with `bash run.sh status`. The public filter tables omit private evaluation inputs, so locally generated totals may differ.
+Inspect `$FACTORY_HOME/data/summary.json` for coverage and `$FACTORY_HOME/data/failures.jsonl` for failed modules. During release testing this module produced 33 samples. All 29 published samples matched by ID and proof metadata. The public generator omits private evaluation filters, so local counts can differ.
 
-[Method](docs/method.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+To process the entire pinned Physlib checkout, unset `MODULE`, choose a fresh `FACTORY_HOME` and run `bash run.sh start` with tmux installed. Check progress with `bash run.sh status`. To resume an interrupted run, reuse its output directory and settings.
 
-## Release comparison
+## 5. Coverage and evaluation
+
+Every theorem has one `whole` sample and at most one sample of each other type. **63,101 theorems** have all five. Use these theorems to compare tasks on the same problems.
+
+![Final counts by task and by number of tasks per theorem](docs/figures/coverage.png)
+
+- **Keep related samples together.** Split by `parent` in the provenance index. For cross-topic evaluation, group related modules or theorem families too. Overlap checks on held-out material can miss equivalent statements written differently.
+- **Score assisted proving separately.** Some `plan` hints come from the reference proof. To measure the benefit of a bridge lemma, compare success rates with and without it.
+
+### How much context does a sample need?
+
+The median uncompressed JSONL sample is between 8 and 16 KiB. Count tokens with your training tokenizer before truncating. Keep the final proof step and the end of the answer intact.
+
+![Serialized sample size distribution in KiB](docs/figures/length.png)
+
+## 6. Changes since v0.1.0
 
 | Metric | v0.1.0 | v0.2.0 | Net increase |
 |---|---:|---:|---:|
@@ -88,21 +117,21 @@ For the full supported profile, choose a new output directory, unset `MODULE` an
 | Theorems with all five tasks | 7,298 | 63,101 | +55,803 |
 | Subsets | 3 | 13 | +10 |
 
-## Sample size
+The current release keeps 72,865 previous samples, removes 2,251 and adds 643,495. The net increase is 641,244 samples.
 
-The median serialized training sample falls in the 8–16 KiB range. Measure token lengths with your own tokenizer before truncating proof contexts.
+[Method](docs/method.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-![Sample sizes](docs/figures/length.png)
+## 7. License and attribution
 
-## License and attribution
+Our original contributions are licensed under [Apache-2.0](LICENSE). **Follow the licenses of the upstream repositories and individual files** when using or redistributing proofs, comments and lemma signatures. The [source notice](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/NOTICE.md) identifies the upstream revisions and credits.
 
-The project's original contributions are licensed under [Apache-2.0](LICENSE). **Follow upstream repository licenses and file-specific terms.** See [source credits and changes](LICENSING.md) and [the dataset notice](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/NOTICE.md). It maps every explicit lemma hint to a pinned module. This task-generation method makes no claim about how upstream authors produced their proofs.
+See the [licensing guide](LICENSING.md) for code and data attribution.
 
-## Citation
+## 8. Citation
 
 ### Lean Proof Factory
 
-For both the code and data, please cite the GitHub repository [wanng-ide/lean-proof-factory](https://github.com/wanng-ide/lean-proof-factory).
+If you use the code or dataset, please cite the GitHub repository [wanng-ide/lean-proof-factory](https://github.com/wanng-ide/lean-proof-factory).
 
 Junjie Wang, Baorong Shi, and Yuhan Sun. *Lean Proof Factory*, v0.2.0. PIN Team. GitHub.
 

@@ -1,6 +1,6 @@
 # Lean Proof Corpus v0.2.0 integrity record
 
-This digest covers [SHA256SUMS](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/SHA256SUMS) in the 716,360-sample v0.2.0 release. The list covers 646 files, including the 290 training shards and their 290 matching indexes. The checksum list itself and Hub-managed `.gitattributes` are excluded.
+This digest covers [SHA256SUMS](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/SHA256SUMS) in the 716,360-sample v0.2.0 release. The list covers 646 files, including the 290 training shards and their 290 matching indexes. The checksum list itself and Hub-managed `.gitattributes` are excluded.
 
 | File | SHA-256 |
 |---|---|

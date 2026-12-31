@@ -1,20 +1,32 @@
 # Lean Proof Factory · 716K 条训练样本
 
-[English](README.md) · [Hugging Face](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus) · [完整样例](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/examples/README.md) · [统计口径](docs/figures/stats.json) · [许可与署名](LICENSING.md)
+[English](README.md) · [Hugging Face](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/tree/v0.2.0) · [完整样例](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/examples/README.md) · [校验指南](docs/corpus.md) · [复现指南](docs/reproduce.md)
 
 **v0.2.0** · Junjie Wang、Baorong Shi、Yuhan Sun · PIN Team
 
-从 Lean 4 定理构造证明任务，在本地核对导出的训练数据。
+Lean Proof Factory 把 Lean 4 证明转成五类训练任务。Python 构造题面和答案，Lean 在原定理的上下文中重验完整证明。[v0.2.0 数据集](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/tree/v0.2.0) 覆盖 **13 个子集、180,348 个定理、716,360 条训练样本**。
 
-**716,360 条训练样本**来自 **13 个子集、180,348 个来源定理**。每个定理都有完整证明，**63,101** 个定理五类任务齐全。本项目使用 Python 和 Lean 构造任务，未调用教师模型或外部生成 API。
+| 想做什么 | 从哪里开始 | 所需环境 |
+|---|---|---|
+| 看样本或加载数据 | [数据集](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/tree/v0.2.0) · [同题五条完整对话](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/examples/zero_mem_projectiveCone.jsonl) | 浏览器，或 Python 与 `datasets` |
+| 校验 13 个子集 | [校验下载的完整快照](docs/corpus.md) | Python 3.9+ 标准库 |
+| 从源码生成新任务 | [运行固定版本的 Physlib 示例](docs/reproduce.md) | Python、Lean 4.37.1 和编译好的依赖 |
 
-![任务分布与定理覆盖](docs/figures/coverage-zh.png)
+公开生成器目前支持固定版本的 Physlib。其余子集使用的跨仓库调度器尚未发布。
 
-训练数据见 [Hugging Face](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus)。用 Python 3.9+ 和[离线校验器](src/verify_corpus.py)可以核对全部 13 个子集。公开生成器目前支持固定版本的 Physlib，跨仓库生产调度器尚未随代码发布。
+## 1. 从源码到训练样本
 
-## 一道定理，五种训练任务
+我们用 Python 规则和 Lean 4 构造任务，未调用教师模型或生成 API。这里描述的是数据加工过程，上游作者编写原证明时使用的工具可能不同。
 
-为什么每个射影锥都包含零向量？[原始定义](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/ComplexGroups/HolomorphicAlgebraicity/ProjectiveCone.lean)只对非零向量提出条件。代入零向量后，假设 `h : 0 ≠ 0` 自身就会导致矛盾。下面摘录定理和证明，省略所在模块的上下文。
+![五类任务分别构造，经 Lean 重验后汇总 728,238 条样本，筛选至 716,360 条](docs/figures/pipeline-zh.png)
+
+**Lean 如何验收。** 从原定理声明之前的环境开始，拼回完整证明，核对命题类型、所用公理和剩余目标。续写要匹配切分处的真实状态，修复要能复现首条报错，中间引理要在后续证明中实际使用。
+
+**图里的数字如何读。** 五个分支标出通过重验、进入合并阶段的样本量。728,238 条输入中，11,350 条因答案可直接复制或来源问题被排除，498 条失去了配套整题证明，另有 30 条因跨机器冲突被移除。最终收录 **716,360 条**，合并阶段留存率为 **98.37%**。[筛选记录](docs/figures/production.json)和[最终统计](docs/figures/stats.json)分别列出各阶段数量。
+
+## 2. 同一个定理怎样变成五类任务
+
+为什么射影锥总包含零向量？[定义](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/ComplexGroups/HolomorphicAlgebraicity/ProjectiveCone.lean)只对非零向量提出条件。代入零向量后，`intro h` 引入假设 `h : 0 ≠ 0`。由于 `rfl` 证明了 `0 = 0`，`h rfl` 就给出了矛盾。下面摘录原模块中的证明。
 
 ```lean
 theorem zero_mem_projectiveCone (Z : Set (Projectivization ℂ (ι → ℂ))) :
@@ -23,15 +35,15 @@ theorem zero_mem_projectiveCone (Z : Set (Projectivization ℂ (ι → ℂ))) :
   exact False.elim (h rfl)
 ```
 
-| 任务 | 给模型的输入 | 目标答案 |
-|---|---|---|
-| `whole` 整题证明 | 以 `?PROOF` 结尾的定理声明 | 上面的完整 Lean 证明 |
-| `plan` 引理提示 | 定理和 `rfl` 的签名 | 在 `proof` 字段给出完整证明 |
-| `resume` 证明续写 | 到 `intro h` 为止的前缀及真实目标 | 在 `completion` 中写出 `exact False.elim (h rfl)` |
-| `repair` 错误修复 | 失败的 `assumption` 和 Lean 诊断 | 修正后的完整证明 |
-| `discover` 桥接引理 | `intro h` 后的证明状态 | 中间命题、证明及使用该命题的后续步骤 |
+| 任务 | 这道题给模型什么 | 模型应返回什么 | 全库收录量 |
+|---|---|---|---:|
+| `whole` 整题证明 | 以 `?PROOF` 结尾的定理声明 | 从 `by` 开始的完整证明 | 180,348 |
+| `plan` 引理提示 | 定理声明和 `rfl` 的签名 | 在 `proof` 字段写出完整证明 | 178,682 |
+| `resume` 证明续写 | 到 `intro h` 为止的前缀和当前目标 | 在 `completion` 中写出 `exact False.elim (h rfl)` | 86,427 |
+| `repair` 错误修复 | 失败的 `assumption` 和 Lean 首条报错 | 在 `proof` 中返回修正后的完整证明 | 180,316 |
+| `discover` 中间引理 | `intro h` 之后的证明状态 | 中间命题、证明和使用该命题的后续步骤 | 90,587 |
 
-实际的 `discover` 答案把矛盾单独写成中间命题。
+在 `discover` 中，答案把矛盾单独写成中间命题。拼接程序将它命名为 `p2_bridge`，最后一步直接使用这个引理。
 
 ```json
 {
@@ -41,31 +53,33 @@ theorem zero_mem_projectiveCone (Z : Set (Projectivization ℂ (ι → ℂ))) :
 }
 ```
 
-[这五条完整对话](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/examples/zero_mem_projectiveCone.jsonl)能重建出 **两份不同的 Lean 程序**。前四种任务复用原证明，最后一种显式引入 `p2_bridge`。全库按程序字节去重后有 270,935 份程序，不能把它们都算作独立解法。
+将前缀和这三个字段拼在一起，就能看到 Lean 实际检查的证明。
 
-## 校验已下载的 v0.2.0 数据
+```lean
+by
+  intro h
+  have p2_bridge : (False : Prop) := (h rfl)
+  exact False.elim p2_bridge
+```
 
-在工程根目录执行。校验器只使用 Python 标准库。
+[同题的五条完整对话](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/examples/zero_mem_projectiveCone.jsonl)可以拼回**两份 Lean 程序**。前四类复用原证明，第五类增加了一步 `have`。全库按程序字节去重得到 **270,935 份程序**。仅凭程序差异无法判断有多少种数学上独立的解法。
+
+## 3. 在本地校验完整数据集
+
+在工程根目录执行以下命令。下载需要 Hugging Face 命令行工具。已有完整快照时，将 `SNAPSHOT` 指向含 `manifest.json` 的目录，跳过下载即可。
 
 ```bash
-export SNAPSHOT="/path/to/Lean-Proof-Corpus"
+export SNAPSHOT="$PWD/data/Lean-Proof-Corpus-v0.2.0"
+hf download pin-team/Lean-Proof-Corpus --repo-type dataset \
+  --revision v0.2.0 --local-dir "$SNAPSHOT"
 python3 -B src/verify_corpus.py "$SNAPSHOT"
 ```
 
-校验器读取全部 290 对训练和溯源分片，重算消息、提示、程序的哈希，核对任务覆盖及 626,406 次候选引理引用。完整性检查与 Lean 重放的区别见[校验指南](docs/corpus.md)。
+[校验器](src/verify_corpus.py)逐条读取 290 对训练与溯源文件，拼回证明，核对消息和程序的哈希。运行结束应显示 `716360` 条样本、`180348` 个定理和 `626406` 次引理引用。此过程使用 Python 标准库，不启动 Lean。[校验指南](docs/corpus.md)还介绍了如何检查完整性、追溯一条引理提示的来源。
 
-## 数据如何产生与验收
+## 4. 从一个模块生成任务
 
-![生产与筛选流程](docs/figures/pipeline-zh.png)
-
-1. **生成。** Python 固定源码和依赖版本，Lean 提供声明边界、证明状态和可见引理签名。部分提示来自参考证明用过的常量，`plan` 适合衡量有提示的证明能力。
-2. **重放。** 生产时由 Lean 检查重建证明和允许的公理。续写使用真实目标，修复要求错误可复现，桥接要求后续证明用到该引理。用到引理本身不能证明它降低了难度。
-3. **合并。** 728,238 条输入中，因答案可直接复制或来源风险排除 11,350 条，因缺少配套整题排除 498 条，跨机器去重移除 8 组冲突中的 30 条，最终留存 98.37%。
-4. **审计。** 逐条对照生产回执，执行冻结评测集的重叠检查，并重编译修复后的 108 个 Mathlib 模块。本次打包没有重新编译全部历史证明，精确匹配和规范化指纹仍可能漏掉语义近似题。
-
-## 在本地生成一个模块
-
-先按 [Physlib 环境说明](docs/reproduce.md)设置 `PHYS_REPO` 和 `LEAN_HOME`。Lean 项目可执行构建代码，请使用可信来源和隔离的工作目录。
+先按[环境说明](docs/reproduce.md)设置 `PHYS_REPO` 和 `LEAN_HOME`，准备好锁定版本的依赖。Lean 构建会执行上游代码，请先审阅源码，再在隔离目录中运行。
 
 ```bash
 export MODULE=Physlib.Particles.NeutrinoPhysics.Basic
@@ -75,11 +89,26 @@ bash run.sh run
 bash run.sh verify
 ```
 
-运行支持的完整配置时，换用新输出目录，取消 `MODULE`，在已安装 tmux 的环境中执行 `bash run.sh start`，用 `bash run.sh status` 查看进度。公开过滤表不含私有评测集，本地产量可能不同。
+查看 `$FACTORY_HOME/data/summary.json` 了解覆盖情况，在 `$FACTORY_HOME/data/failures.jsonl` 排查失败模块。发布验收时，这个模块在本地生成了 33 条样本，其中发布的 29 条全部匹配 ID 和证明信息。公开生成器未附带私有评测排除表，因此本地产量可能不同。
 
-[Method](docs/method.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+要处理固定版本的整个 Physlib，先执行 `unset MODULE` 并换一个空的 `FACTORY_HOME`，安装 tmux 后用 `bash run.sh start` 后台启动，使用 `bash run.sh status` 查看进度。续跑时沿用原输出目录和参数。
 
-## 版本规模对比
+## 5. 数据覆盖与评测建议
+
+每个定理有一条 `whole` 样本，其余任务每类至多一条。**63,101 个定理五类齐全**，适合在相同题目上对比不同任务。
+
+![各类任务的最终数量和定理覆盖分布](docs/figures/coverage-zh.png)
+
+- **按定理划分数据。** 用溯源索引中的 `parent` 把同题任务放在同一划分。跨领域评测还应按模块或定理家族分组。已有的留出集检查仍可能漏掉写法不同但语义相同的命题。
+- **单独报告有提示的成绩。** 部分 `plan` 提示来自参考证明。对于 `discover`，Lean 能检查后续证明是否用到了引理。要判断引理是否降低了难度，还需要删步对照。
+
+### 训练时需要多长的上下文？
+
+按未压缩的 JSONL 字节数统计，样本中位数介于 8 和 16 KiB 之间。建议先用训练模型的分词器统计 token 数，再确定上下文长度，避免截掉最后一步证明或答案结尾。
+
+![按 KiB 统计的序列化样本大小分布](docs/figures/length-zh.png)
+
+## 6. 版本变化
 
 | 指标 | v0.1.0 | v0.2.0 | 净增 |
 |---|---:|---:|---:|
@@ -88,17 +117,17 @@ bash run.sh verify
 | 五类任务齐全的定理 | 7,298 | 63,101 | +55,803 |
 | 子集 | 3 | 13 | +10 |
 
-## 样本大小
+本版沿用上一版的 72,865 条样本，移除 2,251 条，新增 643,495 条，净增 641,244 条。
 
-按序列化字节数统计，样本中位数落在 8–16 KiB 区间。请用目标模型的分词器测量长度，再决定上下文截断策略。
+[构造方法](docs/method.md) · [参与贡献](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [更新记录](CHANGELOG.md)
 
-![样本长度分布](docs/figures/length-zh.png)
+## 7. 许可与署名
 
-## 许可与署名
+项目原创部分采用 [Apache-2.0](LICENSE)。使用或再分发上游证明、注释和引理签名时，**请遵守来源仓库及具体文件的许可要求**，保留相应的署名与修改说明。[来源索引](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/v0.2.0/NOTICE.md)可用于追溯上游版本和贡献者。
 
-本项目原创部分使用 [Apache-2.0](LICENSE)。**使用或再分发时请遵守源仓库及具体文件的许可。** [署名与改动记录](LICENSING.md)和[数据集来源索引](https://huggingface.co/datasets/pin-team/Lean-Proof-Corpus/blob/main/NOTICE.md)可用于追溯引理来源。纯 Python 与 Lean 指本项目的任务构造环节，上游作者可能采用其他方式撰写证明。
+代码与数据的署名方式见[许可指南](LICENSING.md)。
 
-## 引用
+## 8. 引用
 
 ### Lean Proof Factory
 
