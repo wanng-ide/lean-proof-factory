@@ -1,7 +1,28 @@
+Lean Proof Factory v0.2.0
+Junjie Wang, Baorong Shi, and Yuhan Sun, PIN Team
+
+The English and Chinese READMEs adapt a Lean theorem and quote proof
+steps from OpenAI math. We omit the enclosing module and introduce a
+repair task, continuation and bridge lemma. Credit the OpenAI math
+contributors at the pinned source below. Refer to the repository LICENSE
+and lean/LICENSE at that revision. Both contain Apache License 2.0.
+
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/ComplexGroups/HolomorphicAlgebraicity/ProjectiveCone.lean
+
+The candidate rfl comes from Init.Prelude in Lean 4.34.1.
+https://github.com/leanprover/lean4/blob/5045d0056413266e57c625dcd7c365b10e377c52/src/Init/Prelude.lean
+
+/-
+Copyright (c) 2020 Microsoft Corporation. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Leonardo de Moura, Mario Carneiro
+-/
+
+The following historical notices cover the v0.1.0 documentation.
 Documentation excerpts
 ----------------------
 
-The English and Chinese README files show a declaration and proof excerpted
+The v0.1.0 English and Chinese README files show a declaration and proof excerpted
 from Physlib, with surrounding material omitted. They also show generated
 task fields based on this source.
 

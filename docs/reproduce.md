@@ -1,5 +1,7 @@
 # Reproduction guide
 
+> This guide describes the pinned Physlib generator. In this guide only, `SNAPSHOT` refers to the v0.1.0 layout. For the 13-subset v0.2.0 dataset, use [the corpus verifier](corpus.md).
+
 ## 1. Establish the trust boundary
 
 Use a disposable macOS or Linux environment with a POSIX shell, Git, Python 3.9+, a C compiler and the official Lean toolchain. Background execution also needs tmux. Review the checkout before running Lake, Lean or any build script. Keep unrelated credentials out of the worker environment. The Python worker limits resource use but is not a security sandbox.
@@ -77,16 +79,6 @@ The release bundle additionally includes a dataset card, upstream license texts,
 
 ## 5. Reproduce the figures
 
-From the code root, set `SNAPSHOT` to the unpacked dataset. The first command checks the file hashes, pairs the training samples with the provenance records, and counts parent coverage. Rendering requires Pillow 10+ and suitable Latin and Chinese fonts. Set `PLOT_FONT`, `PLOT_BOLD` and `PLOT_CJK` to local font paths if needed.
-
-```bash
-python3 -B src/statistics_release.py "$SNAPSHOT" docs/figures/stats.json
-python3 -B src/plot_release.py
-python3 -B src/plot_pipeline.py
-```
-
-Each task’s share is its sample count divided by the total number of training samples. Coverage within a subset uses the number of distinct source theorems in that subset. For the length figure the grouping variable is the exact UTF-8 byte length of the decoded whole proof, including indentation. Percentiles use the nearest-rank method. A continuation or bridge counts once per parent.
-
-The process diagram uses [production.json](figures/production.json), a frozen aggregate from the v0.1.0 run. Attempt counts include multiple candidates per task. Passed candidates satisfy both Lean and task-specific checks. Selected counts include at most one per theorem and task. The later stages remove duplicate source theorems and withhold sources outside the reviewed scope. The final snapshot cannot reconstruct discarded attempts.
+The [v0.2.0 instructions](corpus.md) regenerate the current charts. The historical `statistics_release.py` and `plot_release.py` utilities expect the earlier snapshot format. Use a different output directory for those scripts.
 
 To check how answers were derived, join each index entry to the `whole` entry with the same `parent` and compare `program`, `proof` and `shape`. Recompute each `program` via `contract.assemble` and compare against the pinned source through that declaration to check byte identity. This comparison concerns Lean code only. It excludes prompts and message formatting.

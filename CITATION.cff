@@ -3,10 +3,13 @@ message: "Please cite the Lean Proof Factory GitHub repository when using the co
 type: software
 license: Apache-2.0
 title: "Lean Proof Factory"
-version: "v0.1.0"
+version: "v0.2.0"
 authors:
   - given-names: "Junjie"
     family-names: "Wang"
+    affiliation: "PIN Team"
+  - given-names: "Baorong"
+    family-names: "Shi"
     affiliation: "PIN Team"
   - given-names: "Yuhan"
     family-names: "Sun"

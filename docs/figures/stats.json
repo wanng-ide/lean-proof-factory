@@ -1,254 +1,189 @@
 {
-  "files": {
-    "data/Physlib/train.messages.jsonl": "7fe550e31d4ddac92d5de71c6e0997d4a23deb81873b962a9e7b68a9c69fb03e",
-    "data/PhyslibAlpha/train.messages.jsonl": "380ae31323e9f84bfcabf5f820b8a20939396e0832f63eac9a3adbfff1cab91f",
-    "data/QuantumInfo/train.messages.jsonl": "e26ca867a20b8e82e81facf2cbc05d75f77b24fb21c54434d60bb993c66ebd95",
-    "provenance/Physlib/index.jsonl": "b3b2fd8b68f8c74c27d21cedf852d0ca504c065938916d72bb3da00927dd0a4b",
-    "provenance/PhyslibAlpha/index.jsonl": "15354f3b50dacf17281c4c09d2a7b874e050a4a0c879a3d482de42f58be36040",
-    "provenance/QuantumInfo/index.jsonl": "059eb0980d41703018d05e9f6e7152bc364ea1c0fb856862a9bbadc7a801c0bf"
-  },
-  "total": {
-    "rows": 75116,
-    "parents": 18279,
-    "tasks": {
-      "whole": 18279,
-      "plan": 18156,
-      "resume": 11063,
-      "discover": 9342,
-      "repair": 18276
-    },
-    "coverage": {
-      "1": 0,
-      "2": 89,
-      "3": 5120,
-      "4": 5772,
-      "5": 7298
-    },
-    "complete": 7298,
-    "median": 135,
-    "p90": 652
-  },
-  "roots": {
-    "Physlib": {
-      "rows": 28353,
-      "parents": 7014,
+  "by_subset": {
+    "CFL": {
+      "complete": 0,
+      "parents": 1,
+      "samples": 2,
       "tasks": {
-        "whole": 7014,
-        "plan": 6963,
-        "resume": 4135,
-        "discover": 3229,
-        "repair": 7012
-      },
-      "coverage": {
-        "1": 0,
-        "2": 42,
-        "3": 2078,
-        "4": 2435,
-        "5": 2459
-      },
-      "complete": 2459,
-      "median": 110,
-      "p90": 553
+        "repair": 1,
+        "whole": 1
+      }
+    },
+    "ConNF": {
+      "complete": 269,
+      "parents": 612,
+      "samples": 2558,
+      "tasks": {
+        "discover": 343,
+        "plan": 607,
+        "repair": 612,
+        "resume": 384,
+        "whole": 612
+      }
+    },
+    "FLT": {
+      "complete": 497,
+      "parents": 971,
+      "samples": 4157,
+      "tasks": {
+        "discover": 625,
+        "plan": 966,
+        "repair": 971,
+        "resume": 624,
+        "whole": 971
+      }
+    },
+    "ISP": {
+      "complete": 3,
+      "parents": 3,
+      "samples": 15,
+      "tasks": {
+        "discover": 3,
+        "plan": 3,
+        "repair": 3,
+        "resume": 3,
+        "whole": 3
+      }
+    },
+    "Mathlib": {
+      "complete": 11538,
+      "parents": 55488,
+      "samples": 204402,
+      "tasks": {
+        "discover": 22582,
+        "plan": 54559,
+        "repair": 55477,
+        "resume": 16296,
+        "whole": 55488
+      }
+    },
+    "OpenAI-math": {
+      "complete": 15431,
+      "parents": 29199,
+      "samples": 125731,
+      "tasks": {
+        "discover": 18258,
+        "plan": 28977,
+        "repair": 29199,
+        "resume": 20098,
+        "whole": 29199
+      }
+    },
+    "PFR": {
+      "complete": 78,
+      "parents": 205,
+      "samples": 820,
+      "tasks": {
+        "discover": 113,
+        "plan": 203,
+        "repair": 205,
+        "resume": 94,
+        "whole": 205
+      }
+    },
+    "PNTPlus": {
+      "complete": 17,
+      "parents": 28,
+      "samples": 122,
+      "tasks": {
+        "discover": 19,
+        "plan": 28,
+        "repair": 28,
+        "resume": 19,
+        "whole": 28
+      }
+    },
+    "Physlib": {
+      "complete": 2279,
+      "parents": 7061,
+      "samples": 27968,
+      "tasks": {
+        "discover": 3212,
+        "plan": 6931,
+        "repair": 7059,
+        "resume": 3705,
+        "whole": 7061
+      }
     },
     "PhyslibAlpha": {
-      "rows": 41332,
-      "parents": 9895,
+      "complete": 4048,
+      "parents": 9818,
+      "samples": 40548,
       "tasks": {
-        "whole": 9895,
-        "plan": 9833,
-        "resume": 6165,
-        "discover": 5545,
-        "repair": 9894
-      },
-      "coverage": {
-        "1": 0,
-        "2": 37,
-        "3": 2533,
-        "4": 2966,
-        "5": 4359
-      },
-      "complete": 4359,
-      "median": 160,
-      "p90": 706
+        "discover": 5528,
+        "plan": 9750,
+        "repair": 9817,
+        "resume": 5635,
+        "whole": 9818
+      }
     },
     "QuantumInfo": {
-      "rows": 5431,
-      "parents": 1370,
+      "complete": 420,
+      "parents": 1276,
+      "samples": 4993,
       "tasks": {
-        "whole": 1370,
-        "plan": 1360,
-        "resume": 763,
-        "discover": 568,
-        "repair": 1370
-      },
-      "coverage": {
-        "1": 0,
-        "2": 10,
-        "3": 509,
-        "4": 371,
-        "5": 480
-      },
-      "complete": 480,
-      "median": 84,
-      "p90": 794
+        "discover": 520,
+        "plan": 1266,
+        "repair": 1276,
+        "resume": 655,
+        "whole": 1276
+      }
+    },
+    "TauCeti": {
+      "complete": 27053,
+      "parents": 72935,
+      "samples": 293175,
+      "tasks": {
+        "discover": 37347,
+        "plan": 72660,
+        "repair": 72917,
+        "resume": 37316,
+        "whole": 72935
+      }
+    },
+    "Zeta23": {
+      "complete": 1468,
+      "parents": 2751,
+      "samples": 11869,
+      "tasks": {
+        "discover": 2037,
+        "plan": 2732,
+        "repair": 2751,
+        "resume": 1598,
+        "whole": 2751
+      }
     }
   },
-  "byte_upper_bounds": [
-    32,
-    64,
-    128,
-    256,
-    512,
-    1024,
-    null
-  ],
-  "by_length": [
-    {
-      "rows": 6169,
-      "parents": 1962,
-      "tasks": {
-        "whole": 1962,
-        "plan": 1916,
-        "resume": 178,
-        "discover": 152,
-        "repair": 1961
-      },
-      "coverage": {
-        "1": 0,
-        "2": 44,
-        "3": 1669,
-        "4": 171,
-        "5": 78
-      },
-      "complete": 78,
-      "median": 21,
-      "p90": 31
-    },
-    {
-      "rows": 10141,
-      "parents": 2920,
-      "tasks": {
-        "whole": 2920,
-        "plan": 2875,
-        "resume": 613,
-        "discover": 813,
-        "repair": 2920
-      },
-      "coverage": {
-        "1": 0,
-        "2": 38,
-        "3": 1712,
-        "4": 921,
-        "5": 249
-      },
-      "complete": 249,
-      "median": 49,
-      "p90": 61
-    },
-    {
-      "rows": 15816,
-      "parents": 3958,
-      "tasks": {
-        "whole": 3958,
-        "plan": 3953,
-        "resume": 1952,
-        "discover": 1997,
-        "repair": 3956
-      },
-      "coverage": {
-        "1": 0,
-        "2": 5,
-        "3": 1105,
-        "4": 1749,
-        "5": 1099
-      },
-      "complete": 1099,
-      "median": 89,
-      "p90": 119
-    },
-    {
-      "rows": 16952,
-      "parents": 3872,
-      "tasks": {
-        "whole": 3872,
-        "plan": 3864,
-        "resume": 3071,
-        "discover": 2273,
-        "repair": 3872
-      },
-      "coverage": {
-        "1": 0,
-        "2": 2,
-        "3": 447,
-        "4": 1508,
-        "5": 1915
-      },
-      "complete": 1915,
-      "median": 179,
-      "p90": 237
-    },
-    {
-      "rows": 13439,
-      "parents": 2924,
-      "tasks": {
-        "whole": 2924,
-        "plan": 2915,
-        "resume": 2692,
-        "discover": 1984,
-        "repair": 2924
-      },
-      "coverage": {
-        "1": 0,
-        "2": 0,
-        "3": 128,
-        "4": 925,
-        "5": 1871
-      },
-      "complete": 1871,
-      "median": 352,
-      "p90": 473
-    },
-    {
-      "rows": 8404,
-      "parents": 1779,
-      "tasks": {
-        "whole": 1779,
-        "plan": 1773,
-        "resume": 1700,
-        "discover": 1373,
-        "repair": 1779
-      },
-      "coverage": {
-        "1": 0,
-        "2": 0,
-        "3": 56,
-        "4": 379,
-        "5": 1344
-      },
-      "complete": 1344,
-      "median": 673,
-      "p90": 916
-    },
-    {
-      "rows": 4195,
-      "parents": 864,
-      "tasks": {
-        "whole": 864,
-        "plan": 860,
-        "resume": 857,
-        "discover": 750,
-        "repair": 864
-      },
-      "coverage": {
-        "1": 0,
-        "2": 0,
-        "3": 3,
-        "4": 119,
-        "5": 742
-      },
-      "complete": 742,
-      "median": 1482,
-      "p90": 2728
-    }
-  ]
+  "complete": 63101,
+  "coverage": {
+    "2": 1567,
+    "3": 64999,
+    "4": 50681,
+    "5": 63101
+  },
+  "net_vs_public": 641244,
+  "parents": 180348,
+  "previous_public_retained": 72865,
+  "programs": 270935,
+  "sample_bytes_upper_power_of_two": {
+    "10": 182,
+    "11": 10352,
+    "12": 89705,
+    "13": 199903,
+    "14": 217789,
+    "15": 145151,
+    "16": 49230,
+    "17": 3211,
+    "18": 752,
+    "19": 85
+  },
+  "samples": 716360,
+  "tasks": {
+    "discover": 90587,
+    "plan": 178682,
+    "repair": 180316,
+    "resume": 86427,
+    "whole": 180348
+  },
+  "version": "v0.2.0"
 }

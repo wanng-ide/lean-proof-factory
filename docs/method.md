@@ -1,5 +1,7 @@
 # From a Lean theorem to five tasks
 
+> This guide describes the pinned Physlib generator. In this guide only, `SNAPSHOT` refers to the v0.1.0 layout. For the 13-subset v0.2.0 dataset, use [the corpus verifier](corpus.md).
+
 ## Why keep a parent ID?
 
 A successful proof can teach different skills. The input distribution changes when we reveal a lemma signature or a verified prefix. The assembled program may stay exactly the same. Count training samples, theorem declarations and proof fingerprints separately. Group samples from the same theorem and dependency family together when splitting data for training and evaluation.
